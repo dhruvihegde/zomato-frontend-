@@ -1,0 +1,116 @@
+.hero {
+    background: linear-gradient(135deg, #e23744 0%, #ff6b6b 100%);
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+  }
+  
+  .hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    animation: fadeInUp 1s;
+  }
+  
+  .hero-content p {
+    font-size: 20px;
+    margin-bottom: 30px;
+    opacity: 0.95;
+    animation.hero {
+        background: linear-gradient(135deg, #e23744 0%, #ff6b6b 100%);
+        color: white;
+        padding: 100px 20px;
+        text-align: center;
+      }
+      
+      .hero-content h1 {
+        font-size: 48px;
+        margin-bottom: 20px;
+        animation: fadeInUp 1s;
+      }
+      
+      .hero-content p {
+        font-size: 20px;
+        margin-bottom: 30px;
+        opacity: 0.95;
+        animation: fadeInUp 1.2s;
+      }
+      
+      .hero-btn {
+        font-size: 18px;
+        padding: 15px 40px;
+        background-color: white;
+        color: #e23744;
+        animation: fadeInUp 1.4s;
+      }
+      
+      .hero-btn:hover {
+        background-color: #f8f9fa;
+      }
+      
+      .section-title {
+        text-align: center;
+        font-size: 36px;
+        margin: 60px 0 40px;
+        color: #333;
+      }
+      
+      .restaurants-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 60px;
+      }
+      
+      .features {
+        background-color: #f8f9fa;
+        padding: 60px 0;
+        margin-top: 60px;
+      }
+      
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 40px;
+        margin-top: 40px;
+      }
+      
+      .feature-card {
+        text-align: center;
+        padding: 30px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+      }
+      
+      .feature-card:hover {
+        transform: translateY(-10px);
+      }
+      
+      .feature-icon {
+        font-size: 60px;
+        margin-bottom: 20px;
+      }
+      
+      .feature-card h3 {
+        font-size: 24px;
+        color: #333;
+        margin-bottom: 15px;
+      }
+      
+      .feature-card p {
+        color: #666;
+        line-height: 1.6;
+      }
+      
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+    }
+}

@@ -1,0 +1,34 @@
+import axios from 'axios';
+
+const API = axios.create({
+  baseURL: 'http://localhost:5001/api',  // ← Change 5000 to 5001
+  headers: {
+    'Content-Type': 'application/json'
+  }
+});
+
+// ... rest of the code
+
+// Add token to requests if it exists
+API.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+// Handle response errors
+API.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.href = '/login';
+    }
+    return Promise.reject(error);
+  }
+);
+
+export default API;
