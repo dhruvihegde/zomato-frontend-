@@ -10,10 +10,27 @@ const DishCard = ({ dish }) => {
     alert(`${dish.name} added to cart!`);
   };
 
+  // Log the image for debugging
+  console.log('Dish image URL:', dish.image);
+
+  const imageSrc =
+    dish.image && dish.image.startsWith('http')
+      ? dish.image
+      : `http://localhost:5001/${dish.image}`;
+
   return (
     <div className="dish-card">
-      <div className="dish-image">
-        <img src={dish.image} alt={dish.name} />
+      <div className="dish-image" style={{ width: '200px', height: '200px' }}>
+        <img
+          src={imageSrc}
+          alt={dish.name}
+          loading="lazy"
+          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          onError={(e) => {
+            e.target.onerror = null;
+            e.target.src = '/placeholder.png'; // fallback image
+          }}
+        />
         <span className="dish-category">{dish.category}</span>
       </div>
       <div className="dish-info">

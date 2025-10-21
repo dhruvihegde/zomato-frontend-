@@ -1,33 +1,10 @@
+import axios from 'axios';
 
-import API from './api';
+const API_URL = 'http://localhost:5001/api/menu';
 
-const menuService = {
-  getAllDishes: async () => {
-    try {
-      const response = await API.get('/menu');
-      return response.data;
-    } catch (error) {
-      throw error.response?.data?.message || 'Failed to fetch menu';
-    }
-  },
-
-  getDishesByCategory: async (category) => {
-    try {
-      const response = await API.get(`/menu/category/${category}`);
-      return response.data;
-    } catch (error) {
-      throw error.response?.data?.message || 'Failed to fetch dishes';
-    }
-  },
-
-  getDishById: async (id) => {
-    try {
-      const response = await API.get(`/menu/${id}`);
-      return response.data;
-    } catch (error) {
-      throw error.response?.data?.message || 'Failed to fetch dish';
-    }
-  }
+const getAllDishes = async () => {
+  const response = await axios.get(API_URL);
+  return response.data;
 };
 
-export default menuService;
+export default { getAllDishes };
